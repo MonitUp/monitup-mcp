@@ -1,0 +1,759 @@
+{
+  "endpoint": "https://mcp.monitup.com/mcp",
+  "verifiedAt": "2026-12-29T06:31:09.991Z",
+  "tools": [
+    {
+      "name": "get_team_overview",
+      "title": "Team Computer Activity Overview",
+      "description": "Team activity and computer activity overview for software usage analytics, using only synthetic data for a fictional UK engineering team. 50 registered Windows PCs; week_1 is 2026-12-07 through 2026-12-13; week_2 is 2026-12-14 through 2026-12-20 (default/latest demo week, not a rolling real-time week). Returns registered and reporting PC counts, recorded foreground application minutes, average minutes per reporting PC and the top five applications by minutes. Computer counts are not license counts or assignments. Recorded activity is not working time, attendance, employee performance or productivity.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "period": {
+            "type": "string",
+            "enum": [
+              "week_1",
+              "week_2"
+            ],
+            "default": "week_2",
+            "description": "Fixed complete Monday-Sunday demo week in Europe/London. week_1: 2026-12-07..13; week_2: 2026-12-14..20 (latest fixture)."
+          }
+        },
+        "additionalProperties": false,
+        "required": []
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "demo": {
+            "type": "object",
+            "properties": {
+              "isSynthetic": {
+                "type": "boolean"
+              },
+              "datasetId": {
+                "type": "string"
+              },
+              "company": {
+                "type": "string"
+              },
+              "country": {
+                "type": "string"
+              },
+              "computerPlatform": {
+                "type": "string"
+              },
+              "measurement": {
+                "type": "string"
+              },
+              "licenseInterpretation": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "isSynthetic",
+              "datasetId",
+              "company",
+              "country",
+              "computerPlatform",
+              "measurement",
+              "licenseInterpretation"
+            ]
+          },
+          "data": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "period": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "startDate": {
+                    "type": "string",
+                    "format": "date"
+                  },
+                  "endDate": {
+                    "type": "string",
+                    "format": "date"
+                  },
+                  "timeZone": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id",
+                  "startDate",
+                  "endDate",
+                  "timeZone"
+                ]
+              },
+              "totalRegisteredComputers": {
+                "type": [
+                  "string",
+                  "integer"
+                ],
+                "pattern": "^-?(?:0|[1-9]\\d*)$"
+              },
+              "computersReportingActivity": {
+                "type": [
+                  "string",
+                  "integer"
+                ],
+                "pattern": "^-?(?:0|[1-9]\\d*)$"
+              },
+              "totalRecordedActivityMinutes": {
+                "type": [
+                  "string",
+                  "integer"
+                ],
+                "pattern": "^-?(?:0|[1-9]\\d*)$"
+              },
+              "averageRecordedActivityMinutesPerReportingComputer": {
+                "type": [
+                  "string",
+                  "number"
+                ],
+                "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$"
+              },
+              "mostUsedApplications": {
+                "type": "array",
+                "items": {
+                  "type": [
+                    "object",
+                    "null"
+                  ],
+                  "properties": {
+                    "applicationName": {
+                      "type": "string"
+                    },
+                    "usageMinutes": {
+                      "type": [
+                        "string",
+                        "integer"
+                      ],
+                      "pattern": "^-?(?:0|[1-9]\\d*)$"
+                    },
+                    "uniqueComputers": {
+                      "type": [
+                        "string",
+                        "integer"
+                      ],
+                      "pattern": "^-?(?:0|[1-9]\\d*)$"
+                    },
+                    "percentageOfReportingComputers": {
+                      "type": [
+                        "string",
+                        "number"
+                      ],
+                      "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$"
+                    },
+                    "percentageOfTotalApplicationUsage": {
+                      "type": [
+                        "string",
+                        "number"
+                      ],
+                      "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$"
+                    }
+                  },
+                  "required": [
+                    "applicationName",
+                    "usageMinutes",
+                    "uniqueComputers",
+                    "percentageOfReportingComputers",
+                    "percentageOfTotalApplicationUsage"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "period",
+              "totalRegisteredComputers",
+              "computersReportingActivity",
+              "totalRecordedActivityMinutes",
+              "averageRecordedActivityMinutesPerReportingComputer",
+              "mostUsedApplications"
+            ]
+          },
+          "error": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "message"
+            ]
+          }
+        },
+        "required": [
+          "demo",
+          "data",
+          "error"
+        ]
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "get_application_usage",
+      "title": "Software & Application Usage Analytics",
+      "description": "Software usage analytics and Windows application usage reporting using only synthetic data: foreground application minutes, distinct Windows computer counts and percentages for a fixed demo week. Defaults to week_2 (2026-12-14 through 2026-12-20); week_1 is 2026-12-07 through 2026-12-13. Optional application is an exact case-insensitive name (surrounding whitespace ignored). All nine applications are returned when omitted, including zero usage. Sorted by usage descending. Percentages always use all reporting computers and all application minutes in the selected week, even when filtered. Application usage can inform a software license renewal review, but computer counts are not license counts, license assignments or people, and do not prove unused licenses or cost savings. Recorded activity is not working time, attendance, employee performance or productivity.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "period": {
+            "type": "string",
+            "enum": [
+              "week_1",
+              "week_2"
+            ],
+            "default": "week_2",
+            "description": "Fixed complete Monday-Sunday demo week in Europe/London. week_1: 2026-12-07..13; week_2: 2026-12-14..20 (latest fixture)."
+          },
+          "application": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80,
+            "description": "Optional exact name, case-insensitive, trimmed: AutoCAD, SolidWorks, Microsoft Excel, Microsoft Teams, Outlook, Adobe Acrobat, Google Chrome, Microsoft Project, Other applications. Omit for all."
+          }
+        },
+        "additionalProperties": false,
+        "required": []
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "demo": {
+            "type": "object",
+            "properties": {
+              "isSynthetic": {
+                "type": "boolean"
+              },
+              "datasetId": {
+                "type": "string"
+              },
+              "company": {
+                "type": "string"
+              },
+              "country": {
+                "type": "string"
+              },
+              "computerPlatform": {
+                "type": "string"
+              },
+              "measurement": {
+                "type": "string"
+              },
+              "licenseInterpretation": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "isSynthetic",
+              "datasetId",
+              "company",
+              "country",
+              "computerPlatform",
+              "measurement",
+              "licenseInterpretation"
+            ]
+          },
+          "data": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "period": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "startDate": {
+                    "type": "string",
+                    "format": "date"
+                  },
+                  "endDate": {
+                    "type": "string",
+                    "format": "date"
+                  },
+                  "timeZone": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id",
+                  "startDate",
+                  "endDate",
+                  "timeZone"
+                ]
+              },
+              "computersReportingActivity": {
+                "type": [
+                  "string",
+                  "integer"
+                ],
+                "pattern": "^-?(?:0|[1-9]\\d*)$"
+              },
+              "totalApplicationUsageMinutes": {
+                "type": [
+                  "string",
+                  "integer"
+                ],
+                "pattern": "^-?(?:0|[1-9]\\d*)$"
+              },
+              "applicationFilter": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "applications": {
+                "type": "array",
+                "items": {
+                  "type": [
+                    "object",
+                    "null"
+                  ],
+                  "properties": {
+                    "applicationName": {
+                      "type": "string"
+                    },
+                    "usageMinutes": {
+                      "type": [
+                        "string",
+                        "integer"
+                      ],
+                      "pattern": "^-?(?:0|[1-9]\\d*)$"
+                    },
+                    "uniqueComputers": {
+                      "type": [
+                        "string",
+                        "integer"
+                      ],
+                      "pattern": "^-?(?:0|[1-9]\\d*)$"
+                    },
+                    "percentageOfReportingComputers": {
+                      "type": [
+                        "string",
+                        "number"
+                      ],
+                      "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$"
+                    },
+                    "percentageOfTotalApplicationUsage": {
+                      "type": [
+                        "string",
+                        "number"
+                      ],
+                      "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$"
+                    }
+                  },
+                  "required": [
+                    "applicationName",
+                    "usageMinutes",
+                    "uniqueComputers",
+                    "percentageOfReportingComputers",
+                    "percentageOfTotalApplicationUsage"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "period",
+              "computersReportingActivity",
+              "totalApplicationUsageMinutes",
+              "applicationFilter",
+              "applications"
+            ]
+          },
+          "error": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "message"
+            ]
+          }
+        },
+        "required": [
+          "demo",
+          "data",
+          "error"
+        ]
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "compare_periods",
+      "title": "Weekly Software Usage Comparison",
+      "description": "Compare weekly application usage and team activity using only synthetic data for two fixed weeks: week_1 (2026-12-07 through 2026-12-13) is the baseline and week_2 (2026-12-14 through 2026-12-20) is the comparison. Returns recorded foreground activity minutes, reporting computer counts, each application's minutes and distinct computer counts, with absolute and percentage differences. Difference = comparison minus baseline. A zero baseline returns null percentageDifference and undefined_zero_baseline, including zero to zero. Windows application usage trends can inform a software license renewal review; computer counts are not license counts or assignments and do not establish unused licenses or savings. Recorded computer activity is not working time, attendance, employee performance or productivity. No inputs.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false,
+        "required": []
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "demo": {
+            "type": "object",
+            "properties": {
+              "isSynthetic": {
+                "type": "boolean"
+              },
+              "datasetId": {
+                "type": "string"
+              },
+              "company": {
+                "type": "string"
+              },
+              "country": {
+                "type": "string"
+              },
+              "computerPlatform": {
+                "type": "string"
+              },
+              "measurement": {
+                "type": "string"
+              },
+              "licenseInterpretation": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "isSynthetic",
+              "datasetId",
+              "company",
+              "country",
+              "computerPlatform",
+              "measurement",
+              "licenseInterpretation"
+            ]
+          },
+          "data": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "baselinePeriod": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "startDate": {
+                    "type": "string",
+                    "format": "date"
+                  },
+                  "endDate": {
+                    "type": "string",
+                    "format": "date"
+                  },
+                  "timeZone": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id",
+                  "startDate",
+                  "endDate",
+                  "timeZone"
+                ]
+              },
+              "comparisonPeriod": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "startDate": {
+                    "type": "string",
+                    "format": "date"
+                  },
+                  "endDate": {
+                    "type": "string",
+                    "format": "date"
+                  },
+                  "timeZone": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id",
+                  "startDate",
+                  "endDate",
+                  "timeZone"
+                ]
+              },
+              "recordedActivityMinutes": {
+                "type": "object",
+                "properties": {
+                  "baseline": {
+                    "type": [
+                      "string",
+                      "number"
+                    ],
+                    "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$"
+                  },
+                  "comparison": {
+                    "type": [
+                      "string",
+                      "number"
+                    ],
+                    "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$"
+                  },
+                  "absoluteDifference": {
+                    "type": [
+                      "string",
+                      "number"
+                    ],
+                    "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$"
+                  },
+                  "percentageDifference": {
+                    "type": [
+                      "string",
+                      "number",
+                      "null"
+                    ],
+                    "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$"
+                  },
+                  "percentageStatus": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "baseline",
+                  "comparison",
+                  "absoluteDifference",
+                  "percentageDifference",
+                  "percentageStatus"
+                ]
+              },
+              "computersReportingActivity": {
+                "type": "object",
+                "properties": {
+                  "baseline": {
+                    "type": [
+                      "string",
+                      "number"
+                    ],
+                    "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$"
+                  },
+                  "comparison": {
+                    "type": [
+                      "string",
+                      "number"
+                    ],
+                    "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$"
+                  },
+                  "absoluteDifference": {
+                    "type": [
+                      "string",
+                      "number"
+                    ],
+                    "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$"
+                  },
+                  "percentageDifference": {
+                    "type": [
+                      "string",
+                      "number",
+                      "null"
+                    ],
+                    "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$"
+                  },
+                  "percentageStatus": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "baseline",
+                  "comparison",
+                  "absoluteDifference",
+                  "percentageDifference",
+                  "percentageStatus"
+                ]
+              },
+              "applications": {
+                "type": "array",
+                "items": {
+                  "type": [
+                    "object",
+                    "null"
+                  ],
+                  "properties": {
+                    "applicationName": {
+                      "type": "string"
+                    },
+                    "usageMinutes": {
+                      "type": "object",
+                      "properties": {
+                        "baseline": {
+                          "type": [
+                            "string",
+                            "number"
+                          ],
+                          "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$"
+                        },
+                        "comparison": {
+                          "type": [
+                            "string",
+                            "number"
+                          ],
+                          "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$"
+                        },
+                        "absoluteDifference": {
+                          "type": [
+                            "string",
+                            "number"
+                          ],
+                          "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$"
+                        },
+                        "percentageDifference": {
+                          "type": [
+                            "string",
+                            "number",
+                            "null"
+                          ],
+                          "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$"
+                        },
+                        "percentageStatus": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "baseline",
+                        "comparison",
+                        "absoluteDifference",
+                        "percentageDifference",
+                        "percentageStatus"
+                      ]
+                    },
+                    "uniqueComputers": {
+                      "type": "object",
+                      "properties": {
+                        "baseline": {
+                          "type": [
+                            "string",
+                            "number"
+                          ],
+                          "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$"
+                        },
+                        "comparison": {
+                          "type": [
+                            "string",
+                            "number"
+                          ],
+                          "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$"
+                        },
+                        "absoluteDifference": {
+                          "type": [
+                            "string",
+                            "number"
+                          ],
+                          "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$"
+                        },
+                        "percentageDifference": {
+                          "type": [
+                            "string",
+                            "number",
+                            "null"
+                          ],
+                          "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?$"
+                        },
+                        "percentageStatus": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "baseline",
+                        "comparison",
+                        "absoluteDifference",
+                        "percentageDifference",
+                        "percentageStatus"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "applicationName",
+                    "usageMinutes",
+                    "uniqueComputers"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "baselinePeriod",
+              "comparisonPeriod",
+              "recordedActivityMinutes",
+              "computersReportingActivity",
+              "applications"
+            ]
+          },
+          "error": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "message"
+            ]
+          }
+        },
+        "required": [
+          "demo",
+          "data",
+          "error"
+        ]
+      },
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true
+      }
+    }
+  ]
+}
