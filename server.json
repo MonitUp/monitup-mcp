@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.monitup/software-usage-analytics-demo",
+  "description": "Analyze team software usage, application time and active PC counts with a synthetic 50-PC demo.",
+  "title": "MonitUp – Software Usage Analytics (Demo)",
+  "version": "0.1.1",
+  "websiteUrl": "https://www.monitup.com/mcp",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.monitup.com/mcp"
+    }
+  ],
+  "repository": {
+    "url": "https://github.com/MonitUp/monitup-mcp",
+    "source": "github"
+  }
+}

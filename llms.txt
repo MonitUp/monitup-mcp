@@ -1,0 +1,16 @@
+# MonitUp MCP Server
+
+> Read-only software usage analytics, application usage and computer activity reports for AI agents. The public Streamable HTTP endpoint uses synthetic demo data only and cannot access real customer accounts.
+
+- [Documentation and client setup](https://github.com/MonitUp/monitup-mcp/blob/main/README.md)
+- [Live tool schema snapshot](https://github.com/MonitUp/monitup-mcp/blob/main/docs/tool-schemas.json): get_team_overview, get_application_usage, compare_periods.
+- [Official Registry metadata](https://github.com/MonitUp/monitup-mcp/blob/main/server.json)
+- [Official MCP Registry listing](https://registry.modelcontextprotocol.io/?q=com.monitup%2Fsoftware-usage-analytics-demo)
+- [Product and early access](https://www.monitup.com/mcp)
+- [Privacy policy](https://www.monitup.com/privacy-policy)
+
+Endpoint: https://mcp.monitup.com/mcp
+Transport: Streamable HTTP. Authentication: none for the public synthetic demo.
+Fixed periods: week_1 = 2026-12-07 through 2026-12-13; week_2 = 2026-12-14 through 2026-12-20, Europe/London. The default week_2 is not a rolling current week.
+Computer counts are not license counts or people. Foreground application activity is not attendance, working time or employee performance. License renewal analysis requires separate assignment and contract evidence.
+Real-company connectivity is not yet available in this demo. Support and early-access inquiries: info@monitup.com.
